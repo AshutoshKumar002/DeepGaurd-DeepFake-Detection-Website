@@ -1,0 +1,114 @@
+[
+  {
+    "username": "akash123",
+    "filename": "Screenshot (686).png",
+    "label": "deepfake",
+    "confidence": 0.9944,
+    "type": "image",
+    "timestamp": "2025-07-18T18:18:50.251410"
+  },
+  {
+    "username": "akash123",
+    "filename": "Screenshot (434).png",
+    "label": "deepfake",
+    "confidence": 0.6058,
+    "type": "image",
+    "timestamp": "2025-07-18T18:25:46.111108"
+  },
+  {
+    "username": "akash123",
+    "filename": "WIN_20250717_20_16_50_Pro.jpg",
+    "label": "deepfake",
+    "confidence": 0.9423,
+    "type": "image",
+    "timestamp": "2025-07-18T18:26:00.872816"
+  },
+  {
+    "username": "akash123",
+    "filename": "c1.png",
+    "label": "deepfake",
+    "confidence": 0.991,
+    "type": "image",
+    "timestamp": "2025-07-18T18:26:13.553150"
+  },
+  {
+    "username": "akash123",
+    "filename": "principal1.jpg",
+    "label": "deepfake",
+    "confidence": 0.9662,
+    "type": "image",
+    "timestamp": "2025-07-18T18:26:22.954581"
+  },
+  {
+    "username": "akash123",
+    "filename": "Screenshot (216).png",
+    "label": "real",
+    "confidence": 0.1029,
+    "type": "image",
+    "timestamp": "2025-07-18T18:26:30.316654"
+  },
+  {
+    "username": "akash123",
+    "filename": "th.jpg",
+    "label": "deepfake",
+    "confidence": 0.9998,
+    "type": "image",
+    "timestamp": "2025-07-18T18:26:39.592651"
+  },
+  {
+    "username": "akash123",
+    "filename": "f07ff19c9f0ed7870127e98c6fe15cde.png",
+    "label": "deepfake",
+    "confidence": 0.9998,
+    "type": "image",
+    "timestamp": "2025-07-18T18:27:05.724488"
+  },
+  {
+    "username": "akash123",
+    "filename": "Screenshot (336).png",
+    "label": "deepfake",
+    "confidence": 0.87,
+    "type": "image",
+    "timestamp": "2025-07-18T18:27:27.732704"
+  },
+  {
+    "username": "akash123",
+    "filename": "OIP.webp",
+    "label": "deepfake",
+    "confidence": 0.9919,
+    "type": "image",
+    "timestamp": "2025-07-18T18:28:43.073587"
+  },
+  {
+    "username": "akash123",
+    "filename": "istockphoto-1036131944-612x612.jpg",
+    "label": "deepfake",
+    "confidence": 0.9963,
+    "type": "image",
+    "timestamp": "2025-07-18T18:29:03.214341"
+  },
+  {
+    "username": "akash123",
+    "filename": "WIN_20250717_20_16_50_Pro.jpg",
+    "label": "deepfake",
+    "confidence": 0.9423,
+    "type": "image",
+    "timestamp": "2025-07-18T18:32:42.128505"
+  },
+  {
+    "username": "akash123",
+    "filename": "WIN_20250717_20_16_50_Pro.jpg",
+    "label": "deepfake",
+    "confidence": 0.9423,
+    "type": "image",
+    "timestamp": "2025-07-18T18:46:02.265700"
+  },
+  {
+    "username": "akash123",
+    "filename": "OIP.webp",
+    "label": "deepfake",
+    "confidence": 0.9919,
+    "type": "image",
+    "timestamp": "2025-07-18T18:46:13.608617"
+  }
+]
