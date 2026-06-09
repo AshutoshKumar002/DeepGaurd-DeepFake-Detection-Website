@@ -1,12 +1,22 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Upload, AlertTriangle, CheckCircle } from 'lucide-react';
+import { Upload, AlertTriangle, CheckCircle, Search } from 'lucide-react';
+import API from '../api';
+
+type DetectionResult = {
+  type: 'fake' | 'suspicious' | 'low_risk';
+  score: number;
+  verdict: string;
+  summary: string;
+  modelScope?: string;
+};
 
 const Detection = () => {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [analyzing, setAnalyzing] = useState(false);
-  const [result, setResult] = useState<{ type: 'fake' | 'real'; confidence: number } | null>(null);
+  const [result, setResult] = useState<DetectionResult | null>(null);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -21,13 +31,43 @@ const Detection = () => {
   };
 
   const handleAnalyze = async () => {
+    if (!file) return;
+
+    const token = localStorage.getItem('token');
     setAnalyzing(true);
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    const confidence = Math.floor(Math.random() * 51) + 50; // Random confidence between 50-100%
-    const isFake = Math.random() > 0.5;
-    setResult({ type: isFake ? 'fake' : 'real', confidence });
-    setAnalyzing(false);
+    setErrorMsg('');
+
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const headers: Record<string, string> = {};
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+
+      const response = await API.post('/detect', formData, { headers });
+
+      const label = response.data.label;
+      const fakePercent = Math.round((response.data.fake_percentage ?? response.data.ai_generated_score ?? 0) * 100);
+      setResult({
+        type: label === 'deepfake' ? 'fake' : label === 'suspicious' ? 'suspicious' : 'low_risk',
+        score: label === 'low_risk' ? 100 : fakePercent,
+        verdict: response.data.verdict,
+        summary: response.data.summary ||
+          (label === 'low_risk'
+            ? '100% authentic'
+            : `${fakePercent}% deepfake likelihood`),
+        modelScope: response.data.model_scope,
+      });
+    } catch (error: any) {
+      console.error('Detection error:', error);
+      const detail = error?.response?.data?.detail;
+      setErrorMsg(detail || 'Detection failed. Please try again.');
+      setResult(null);
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   return (
@@ -40,14 +80,14 @@ const Detection = () => {
         >
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-white mb-4">Deepfake Detection</h1>
-            <p className="text-gray-400">Upload an image or video to analyze for potential manipulation</p>
+            <p className="text-gray-400">Upload an image to analyze for potential manipulation</p>
           </div>
 
           <div className="space-y-8">
             <div className="border-2 border-dashed border-gray-700 rounded-lg p-8">
               <input
                 type="file"
-                accept="image/*,video/*"
+                accept="image/*"
                 onChange={handleFileChange}
                 className="hidden"
                 id="file-upload"
@@ -83,11 +123,15 @@ const Detection = () => {
 
                 <button
                   onClick={handleAnalyze}
-                  disabled={analyzing}
+                  disabled={analyzing || !file}
                   className="w-full py-3 px-4 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors disabled:opacity-50"
                 >
                   {analyzing ? 'Analyzing...' : 'Analyze'}
                 </button>
+
+                {errorMsg && (
+                  <p className="text-sm text-red-400">{errorMsg}</p>
+                )}
 
                 {result && (
                   <motion.div
@@ -96,20 +140,30 @@ const Detection = () => {
                     className={`p-4 rounded-lg ${
                       result.type === 'fake'
                         ? 'bg-red-900/50 border border-red-700'
-                        : 'bg-green-900/50 border border-green-700'
+                        : result.type === 'suspicious'
+                          ? 'bg-yellow-900/50 border border-yellow-700'
+                          : 'bg-blue-900/50 border border-blue-700'
                     }`}
                   >
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-start space-x-2">
                       {result.type === 'fake' ? (
                         <AlertTriangle className="h-5 w-5 text-red-500" />
+                      ) : result.type === 'suspicious' ? (
+                        <Search className="h-5 w-5 text-yellow-500" />
                       ) : (
-                        <CheckCircle className="h-5 w-5 text-green-500" />
+                        <CheckCircle className="h-5 w-5 text-blue-500" />
                       )}
-                      <span className="text-white font-medium">
-                        {result.type === 'fake'
-                          ? `This media appears to be manipulated with ${result.confidence}% confidence`
-                          : `This media appears to be authentic with ${result.confidence}% confidence`}
-                      </span>
+                      <div>
+                        <p className="text-white font-medium">
+                          {result.summary}
+                        </p>
+                        <p className="text-gray-300 text-sm mt-1">
+                          {result.verdict}
+                        </p>
+                        {result.modelScope && (
+                          <p className="text-sm text-gray-300 mt-1">{result.modelScope}</p>
+                        )}
+                      </div>
                     </div>
                   </motion.div>
                 )}

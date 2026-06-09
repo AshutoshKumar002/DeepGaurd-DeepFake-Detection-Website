@@ -3,19 +3,41 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import API from '../api';
 
 const SignUp = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const navigate = useNavigate();
   const { signup } = useAuth();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === confirmPassword) {
+
+    if (password !== confirmPassword) {
+      setErrorMsg('Passwords do not match.');
+      return;
+    }
+
+    try {
+      setErrorMsg('');
+      const formData = new URLSearchParams();
+      formData.append('username', email);
+      formData.append('password', password);
+
+      await API.post('/signup', formData, {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+      });
       signup(email, password);
-      navigate('/');
+      navigate('/login');
+    } catch (error: any) {
+      console.error('Signup error:', error);
+      const errorMessage = error?.response?.data?.detail || 'Signup failed. Please try another email.';
+      setErrorMsg(errorMessage);
     }
   };
 
@@ -102,6 +124,8 @@ const SignUp = () => {
                 />
               </div>
             </div>
+
+            {errorMsg && <p className="text-red-400 text-sm">{errorMsg}</p>}
 
             <div>
               <button

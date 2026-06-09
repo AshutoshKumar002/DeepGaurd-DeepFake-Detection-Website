@@ -3,17 +3,37 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { LogIn } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import API from '../api';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login } = useAuth(); // you can still use it if you want to store token globally
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    login(email, password);
-    navigate('/');
+
+    try {
+      const formData = new URLSearchParams();
+      formData.append('username', email);
+      formData.append('password', password);
+
+      const response = await API.post('/login', formData, {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+      });
+
+      localStorage.setItem('token', response.data.access_token);
+      login(email, password);
+      navigate('/');
+    } catch (error: any) {
+      console.error('Login error:', error);
+      const errorMessage = error?.response?.data?.detail || 'Login failed. Please check your credentials.';
+      setErrorMsg(errorMessage);
+    }
   };
 
   return (
@@ -85,6 +105,8 @@ const Login = () => {
                 />
               </div>
             </div>
+
+            {errorMsg && <p className="text-red-400 text-sm">{errorMsg}</p>}
 
             <div>
               <button
