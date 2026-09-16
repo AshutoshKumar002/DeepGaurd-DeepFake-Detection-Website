@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: deepguard-api-ashutoshkumar002
+    runtime: python
+    rootDir: DeepGuard/BackEnd
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://deepguard-web-ashutoshkumar002.onrender.com
+
+  - type: web
+    name: deepguard-web-ashutoshkumar002
+    runtime: static
+    rootDir: DeepGuard/project
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://deepguard-api-ashutoshkumar002.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

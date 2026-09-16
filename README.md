@@ -1,5 +1,26 @@
 **frontend prototype for a deepfake-detection platform**
 
+## Live deployment
+
+This repository includes a Render Blueprint in [`render.yaml`](./render.yaml). It deploys:
+
+- a FastAPI inference API;
+- a Vite/React static site that calls that API; and
+- a rewrite rule so direct links such as `/detection` continue to work.
+
+### Deploy to Render
+
+1. In Render, select **New +** → **Blueprint** and connect this GitHub repository.
+2. Render detects `render.yaml`. Review the two services, then select **Apply**.
+3. Wait for both deployments to finish. Open the `deepguard-web-ashutoshkumar002` URL and test an image upload.
+
+If Render adds a suffix to either service name because that name is unavailable, update the two URLs in `render.yaml` before applying the Blueprint:
+
+- `ALLOWED_ORIGINS` must equal the final frontend URL.
+- `VITE_API_BASE_URL` must equal the final API URL followed by `/api`.
+
+The free web-service plan can spin down after inactivity, so the first request may take a short time to respond.
+
 # DeepGuard — Deepfake Detection Platform
 
 DeepGuard is a web-based deepfake-detection project designed to help users assess whether an uploaded image or video may have been manipulated using AI-generated content.

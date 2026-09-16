@@ -46,7 +46,7 @@ const Home = () => {
               <span className="text-purple-500"> AI Precision</span>
             </h1>
             <p className="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
-              Protect yourself from digital deception. Our advanced AI technology helps you identify manipulated images and videos with high accuracy.
+              Explore an educational tool that analyzes uploaded images for signs of face manipulation.
             </p>
 
             <div className="flex flex-col md:flex-row items-center justify-center gap-6">
@@ -76,17 +76,17 @@ const Home = () => {
             <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl">
               <Shield className="h-12 w-12 text-purple-500 mb-4" />
               <h3 className="text-xl font-semibold text-white mb-2">Advanced Detection</h3>
-              <p className="text-gray-400">State-of-the-art AI algorithms to detect manipulated media with high accuracy.</p>
+              <p className="text-gray-400">A MesoNet-based model analyzes images for signs of face manipulation.</p>
             </div>
             <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl">
               <Upload className="h-12 w-12 text-purple-500 mb-4" />
               <h3 className="text-xl font-semibold text-white mb-2">Easy to Use</h3>
-              <p className="text-gray-400">Simply upload your media and get instant analysis results.</p>
+              <p className="text-gray-400">Upload an image and receive an analysis result in a few moments.</p>
             </div>
             <div className="bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl">
               <AlertTriangle className="h-12 w-12 text-purple-500 mb-4" />
               <h3 className="text-xl font-semibold text-white mb-2">Stay Protected</h3>
-              <p className="text-gray-400">Guard against misinformation and digital manipulation.</p>
+              <p className="text-gray-400">Use results as one signal—not as definitive proof of manipulation.</p>
             </div>
           </motion.div>
         </div>

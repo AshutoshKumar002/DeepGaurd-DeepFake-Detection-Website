@@ -49,7 +49,9 @@ const Detection = () => {
       const response = await API.post('/detect', formData, { headers });
 
       const label = response.data.label;
-      const fakePercent = Math.round((response.data.fake_percentage ?? response.data.ai_generated_score ?? 0) * 100);
+      const fakePercent = Math.round(
+        response.data.fake_percentage ?? (response.data.ai_generated_score ?? 0) * 100,
+      );
       setResult({
         type: label === 'deepfake' ? 'fake' : label === 'suspicious' ? 'suspicious' : 'low_risk',
         score: label === 'low_risk' ? 100 : fakePercent,
